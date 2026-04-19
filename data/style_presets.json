@@ -1,0 +1,62 @@
+{
+  "styles": [
+    {
+      "name": "ambient",
+      "description": "Atmosphères floues et lumières douces, parfait pour la musique électronique planante",
+      "keywords": ["ethereal", "soft glow", "dreamy", "misty", "lumineux", "mystique", "atmosphérique"],
+      "color_palette": ["#7B68EE", "#9370DB", "#4B0082", "#E6E6FA"]
+    },
+    {
+      "name": "electronic",
+      "description": "Style futuriste avec néons et géométrie, idéal pour la tech house et synthwave",
+      "keywords": ["neon", "futuristic", "geometric", "cyber", "glow", "circuit", "digital"],
+      "color_palette": ["#00FFFF", "#FF00FF", "#00FF00", "#1a1a2e"]
+    },
+    {
+      "name": "orchestral",
+      "description": "dramatisme classique avec contrastes forts pour musiqueCinématique",
+      "keywords": ["dramatic", "cinematic", "classical", "powerful", "epic", "stormy", "majestic"],
+      "color_palette": ["#FFD700", "#8B0000", "#000000", "#4B0082"]
+    },
+    {
+      "name": "lo-fi",
+      "description": "Esthétique VHS chaleureuse avec grain et textures nostalgiques",
+      "keywords": ["vintage", "warm", "grain", "nostalgic", "retro", "cassette", "sunset"],
+      "color_palette": ["#DEB887", "#A0522D", "#F4A460", "#FFDAB9"]
+    },
+    {
+      "name": "synthwave",
+      "description": "Coucher de soleil numérique rose néon, vibe années 80",
+      "keywords": ["retro", "neon sunset", "80s", "vibrant", "pink", "grid", "horizon"],
+      "color_palette": ["#FF1493", "#00BFFF", "#FF6E00", "#4B0082"]
+    },
+    {
+      "name": "organic",
+      "description": "Touches de peinture et textures naturelles, parfait pour le folk et acoustic",
+      "keywords": ["painterly", "natural", "textured", "earthy", "watercolor", "brushstrokes"],
+      "color_palette": ["#8FBC8F", "#556B2F", "#DAA520", "#CD853F"]
+    },
+    {
+      "name": "minimalist",
+      "description": "Espaces vides généreux et typographie forte, moderne et épuré",
+      "keywords": ["clean", "typography", "bold", "sparse", "modern", "geometric", "monochrome"],
+      "color_palette": ["#FFFFFF", "#000000", "#808080", "#D3D3D3"]
+    }
+  ],
+  "moods": [
+    {"name": "ethereal", "description": "Flottant, céleste, hors du corps"},
+    {"name": "dark", "description": "Mystérieux, intense, lourd"},
+    {"name": "cheerful", "description": "Joyeux, lumineux, positif"},
+    {"name": "melancholic", "description": "Triste, nostalgique, pensif"},
+    {"name": "epic", "description": "Grandiose, héroïque, puissant"},
+    {"name": "calm", "description": "Tranquille, paisible, zen"},
+    {"name": "aggressive", "description": "Fort, intense, brûlant"},
+    {"name": "dreamy", "description": "Onirique, irréel, douces"}
+  ],
+  "default_settings": {
+    "output_format": "png",
+    "default_size": "1024x1024",
+    "default_style": "ambient",
+    "quality": 95
+  }
+}
