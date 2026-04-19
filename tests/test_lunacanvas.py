@@ -162,42 +162,40 @@ class TestCoverFormats:
 class TestArtworkGenerator:
     """Tests for artwork_generator module."""
 
-    @patch("subprocess.run")
     def test_generate_artwork_no_api_key(self):
         """Test that missing API key raises error."""
         from src.artwork_generator import generate_artwork
 
-        with pytest.raises(ValueError, match="API key not found"):
-            generate_artwork(
-                prompt="test prompt",
-                output_path="/tmp/test.png",
-                api_key=None
-            )
-
-    @patch.dict(os.environ, {"MINIMAX_API_KEY": "test_key"}, clear=False)
-    @patch("subprocess.run")
-    def test_generate_artwork_success(self, mock_run):
-        """Test successful artwork generation."""
-        from src.artwork_generator import generate_artwork
-
-        # Mock curl responses
-        mock_run.side_effect = [
-            MagicMock(returncode=0, stdout=json.dumps({
-                "status": 0,
-                "data": {"url": "https://example.com/image.png"}
-            })),
-            MagicMock(returncode=0),
-        ]
-
-        # Patch os.path.exists to return True after "download"
-        with patch("os.path.exists", return_value=True):
-            with patch("os.path.getsize", return_value=1000):
-                result = generate_artwork(
+        with patch.dict(os.environ, {}, clear=True):
+            with pytest.raises(ValueError, match="API key not found"):
+                generate_artwork(
                     prompt="test prompt",
                     output_path="/tmp/test.png",
+                    api_key=None
                 )
-                # May fail due to mock complexity, but tests the path
-                assert result is False  # Simplified assertion
+
+    def test_generate_artwork_success(self):
+        """Test successful artwork generation with mocked API."""
+        from src.artwork_generator import generate_artwork
+
+        with patch.dict(os.environ, {"MINIMAX_API_KEY": "test_key"}, clear=False):
+            with patch("subprocess.run") as mock_run:
+                # Mock curl responses
+                mock_run.side_effect = [
+                    MagicMock(returncode=0, stdout=json.dumps({
+                        "status": 0,
+                        "data": {"url": "https://example.com/image.png"}
+                    })),
+                    MagicMock(returncode=0),
+                ]
+
+                with patch("os.path.exists", return_value=True):
+                    with patch("os.path.getsize", return_value=1000):
+                        result = generate_artwork(
+                            prompt="test prompt",
+                            output_path="/tmp/test.png",
+                        )
+                        assert result is True
 
     def test_check_api_connection_no_key(self):
         """Test API connection check without key."""
